@@ -12,7 +12,7 @@ class AuthController extends Controller
 {
     public function login(): RedirectResponse {
 
-        $user = User::find(2);
+        $user = User::find(1);
         
         Auth::login($user);
 
@@ -38,6 +38,14 @@ class AuthController extends Controller
             echo "Bem-Vindo, User!";
         } else {
             echo "NOK02.";
+        }
+    }
+
+    public function delete() {
+        if (Auth::user()->can("user_can", "delete")) {
+            echo "Eliminado!";
+        } else {
+            return;
         }
     }
 }

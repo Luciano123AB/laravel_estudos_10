@@ -29,5 +29,19 @@ class AppServiceProvider extends ServiceProvider
         Gate::define("user_is_user", function(User $user) {
             return $user->role === "user";
         });
+
+        //O usuário pode fazer inserts?
+        Gate::define("user_can_insert", function(User $user) {
+            return in_array("insert", json_decode($user->permissions));
+        });
+
+        //O usuário pode fazer deletes?
+        Gate::define("user_can_delete", function(User $user) {
+            return in_array("delete", json_decode($user->permissions));
+        });
+
+        Gate::define("user_can", function (User $user, $permission) {
+            return in_array($permission, json_decode($user->permissions));
+        });
     }
 }
