@@ -7,6 +7,7 @@
                         <li><a href="{{ route('login') }}">Login</a></li>
                     @else
                         <li><a href="{{ route('only_admin') }}">Só Admins</a></li>
+                        <li><a href="{{ route('only_user') }}">Só Usuários</a></li>
                     @endguest
                 </ul>
             </div>
