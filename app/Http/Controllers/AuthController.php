@@ -12,7 +12,7 @@ class AuthController extends Controller
 {
     public function login(): RedirectResponse {
 
-        $user = User::find(1);
+        $user = User::find(2);
         
         Auth::login($user);
 
@@ -26,44 +26,18 @@ class AuthController extends Controller
     }
 
     public function onlyAdmins() {
-        // if (Auth::user()->role !== "admin") {
-        //     echo "User não é admin.";
-        // } else {
-        //     echo "Bem Vindo!";
-        // }
-
-        // if (Gate::allows("user_is_admin")) {
-        //     echo "Bem-Vindo!";
-        // } else {
-        //     echo "User não é admin.";
-        // }
-
-        if (Auth::user()->can("user_is_admin")) {
-            echo "Bem-Vindo!";
+        if (Gate::allows("user_is_admin")) {
+            echo "Bem-Vindo, Admin!";
         } else {
-            echo "Não autorizado.";
+            echo "NOK01.";
         }
     }
 
     public function onlyUsers() {
-        // if (Gate::allows("user_is_user")) {
-        //     echo "User é um usuário normal.";
-        // } else {
-        //     echo "User é um usuário admin.";
-        // }
-
-        // if (Gate::denies("user_is_admin")) {
-        //     echo "Usuário logado é user.";
-        // } else {
-        //     echo "User é um usuário admin.";
-        // }
-
-        if (Auth::user()->can("user_is_user")) {
-            // ...
-        }
-
-        if (Auth::user()->cannot("user_is_admin")) {
-            // ...
+        if (Gate::allows("user_is_user")) {
+            echo "Bem-Vindo, User!";
+        } else {
+            echo "NOK02.";
         }
     }
 }

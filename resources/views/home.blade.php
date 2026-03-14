@@ -6,10 +6,36 @@
                     @guest
                         <li><a href="{{ route('login') }}">Login</a></li>
                     @else
-                        <li><a href="{{ route('only_admin') }}">Só Admins</a></li>
-                        <li><a href="{{ route('only_user') }}">Só Usuários</a></li>
+                        @can("user_is_admin")
+                            <li><a href="{{ route('only_admin') }}">Só Admins</a></li>
+                        @endcan
+                        @can("user_is_user")
+                            <li><a href="{{ route('only_user') }}">Só Usuários</a></li>
+                        @endcan
                     @endguest
                 </ul>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col">
+                @can("user_is_admin")
+                    <p>ADMIN</p>
+                @endcan
+
+                @can("user_is_admin")
+                    <p>ADMIN</p>
+                @else
+                    <p>Outro!...</p>
+                @endcan
+
+                @cannot("user_is_admin")
+                    <p>OK</p>
+                @endcannot
+
+                @canany(["user_is_admin", "user_is_user"])
+                    <p>Olá!</p>
+                @endcanany
             </div>
         </div>
     </div>
